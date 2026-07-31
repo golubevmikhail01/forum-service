@@ -1,0 +1,26 @@
+import {Router} from "express";
+import {
+    createPost,
+    getPostById,
+    deletePost,
+    updatePost,
+    addComment,
+    addLike,
+    getPostByTags,
+    getPostsByPeriod,
+    getPostByAuthor
+} from "../controllers/post.controller.js";
+
+const router = Router();
+
+router.post("/post/:author", createPost);
+router.get("/post/:id", getPostById);
+router.delete("/post/:id", deletePost);
+router.patch("/post/:id/like", addLike);
+router.get("/posts/author/:author", getPostByAuthor);
+router.patch("/post/:id/comment/:commenter", addComment);
+router.get("/posts/tags", getPostByTags);
+router.get("/posts/period", getPostsByPeriod);
+router.patch("/post/:id", updatePost);
+
+export default router;
