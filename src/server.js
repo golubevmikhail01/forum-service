@@ -1,4 +1,5 @@
 import express from 'express';
+import config from './configuration/config.js';
 import mongoose from "mongoose";
 import postRoutes from './routes/post.routes.js';
 
@@ -13,16 +14,19 @@ app.use((req, res) =>
 
 // FIXME startServer
 
-async function startServer() {
+const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI, {
-            dbName: process.env.DB_NAME
-        });
+        await mongoose.connect(config.mongodb.uri, config.mongodb.db);
         console.log('Connected to MongoDB');
-        app.listen(port, () => console.log(`Server is running on port ${port}. Press Ctrl+C to quit.`));
     } catch (e) {
         console.error('Failed connection to MongoDB: ', e);
     }
+}
+
+async function startServer() {
+    await connectDB();
+    app.listen(config.port, () =>
+        console.log(`Server is running on port ${config.port}. Press Ctrl+C to stop.`));
 }
 
 startServer();
