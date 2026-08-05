@@ -50,7 +50,7 @@ export const addLike = async (req, res) => {
     }
 }
 
-export const getPostByAuthor = async (req, res) => {
+export const getPostsByAuthor = async (req, res) => {
     return res.json(await postService.getPostsByAuthor(req.params.author));
 }
 
