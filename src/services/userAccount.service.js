@@ -4,21 +4,24 @@ export const register = async (user) => {
     try {
         return await userAccountRepository.addUser(user);
     } catch (e) {
-        console.log(e);
         throw new Error('User already exists');
     }
 }
 
-export const loginUser = async (data) => {
-    //TODO
-}
-
 export const deleteUser = async (login) => {
-    // TODO
+    const userAccount = await userAccountRepository.deleteUser(login);
+    if (!userAccount) {
+        throw new Error(`User with login ${login} not found`);
+    }
+    return userAccount;
 }
 
 export const updateUser = async (login, updatedData) => {
-    // TODO
+    const userAccount = await userAccountRepository.updateUser(login, updatedData);
+    if (!userAccount) {
+        throw new Error(`User with login ${login} not found`);
+    }
+    return userAccount;
 }
 
 export const changeRole = async (login, role, isAddRole) => {
@@ -30,5 +33,9 @@ export const changePassword = async (login, newPassword) => {
 }
 
 export const getUser = async (login) => {
-    // TODO
+    const userAccount = await userAccountRepository.getUser(login);
+    if (!userAccount) {
+        throw new Error(`User with login ${login} not found`);
+    }
+    return userAccount;
 }
