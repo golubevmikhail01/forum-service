@@ -14,7 +14,11 @@ export const deleteRole = async (login, role) =>
     UserAccount.findByIdAndUpdate(login, {$pull: {roles: role}}, {returnDocument: 'after'})
         .select('-firstName -lastName').exec();
 
-export const changePassword = async (login, newPassword) =>
-    UserAccount.findByIdAndUpdate(login, {password: newPassword}, {returnDocument: 'after'}).exec();
+export const changePassword = async (login, newPassword) => {
+    const userAccount = await UserAccount.findById(login).exec();
+    userAccount.password = newPassword;
+    return userAccount.save();
+}
+
 
 export const getUser = async (login) => UserAccount.findById(login).exec();
