@@ -31,7 +31,7 @@ const schemas = {
     }),
     changeRoles: Joi.object({
         login: Joi.string().required(),
-        roles: Joi.string().valid(USER, MODERATOR, ADMIN).insensitive().required(),
+        role: Joi.string().valid(USER, MODERATOR, ADMIN).insensitive().required(),
     })
 }
 

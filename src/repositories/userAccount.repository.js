@@ -6,13 +6,13 @@ export const deleteUser = async (login) => UserAccount.findByIdAndDelete(login).
 
 export const updateUser = async (login, updatedData) => UserAccount.findByIdAndUpdate(login, updatedData, {returnDocument: 'after'}).exec();
 
-export const addRole = async (username, role) => {
-    // TODO
-}
+export const addRole = async (login, role) =>
+    UserAccount.findByIdAndUpdate(login, {$addToSet: {roles: role}}, {returnDocument: 'after'})
+        .select({roles: 1, login: 1}).exec();
 
-export const deleteRole = async (username, role) => {
-    // TODO
-}
+export const deleteRole = async (login, role) =>
+    UserAccount.findByIdAndUpdate(login, {$pull: {roles: role}}, {returnDocument: 'after'})
+        .select('-firstName -lastName').exec();
 
 export const changePassword = async (newPassword) => {
     // TODO

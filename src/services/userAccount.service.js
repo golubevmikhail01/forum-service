@@ -24,12 +24,22 @@ export const updateUser = async (login, updatedData) => {
     return userAccount;
 }
 
-export const changeRole = async (login, role, isAddRole) => {
-    // TODO
+export const changeRoles = async (login, role, isAddRole) => {
+    role = role.toUpperCase();
+    let userAccount;
+    if (isAddRole) {
+        userAccount = await userAccountRepository.addRole(login, role);
+    } else {
+        userAccount = await userAccountRepository.deleteRole(login, role);
+    }
+    if (!userAccount) {
+        throw new Error(`User with login ${login} not found`);
+    }
+    return userAccount;
 }
 
 export const changePassword = async (login, newPassword) => {
-    // TODO
+
 }
 
 export const getUser = async (login) => {

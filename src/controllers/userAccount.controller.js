@@ -34,7 +34,7 @@ export const updateUser = async (req, res, next) => {
 
 export const addRole = async (req, res, next) => {
     try {
-        const userRoles = await userAccountService.changeRole(req.params.login, req.params.role, true);
+        const userRoles = await userAccountService.changeRoles(req.params.login, req.params.role, true);
         return res.json(userRoles);
     } catch(e) {
         return next(e);
@@ -43,7 +43,7 @@ export const addRole = async (req, res, next) => {
 
 export const deleteRole = async (req, res, next) => {
     try {
-        const userRoles = await userAccountService.changeRole(req.params.login, req.params.role, false);
+        const userRoles = await userAccountService.changeRoles(req.params.login, req.params.role, false);
         return res.json(userRoles);
     } catch(e) {
         return next(e);
